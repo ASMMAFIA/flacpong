@@ -1,12 +1,16 @@
 #include "pong.h"
 
 #include <stdio.h>
+#include <stdlib.h>
 #include <termios.h>
 #include <unistd.h>
 #include <string.h>
 #include <sys/ioctl.h>
 
 #define BALL_SPEED 2
+
+
+struct termios cooked_mode;
 
 
 void init(Game *g, Ball *b, struct termios *cooked_mode) {
@@ -21,25 +25,24 @@ void init(Game *g, Ball *b, struct termios *cooked_mode) {
     tcsetattr(STDIN_FILENO, TCSANOW, &_termios);
 
     // Unbuffered io
-    setvbuf(stdout, NULL, _IOFBF, BUFSIZ);
+    setvbuf(stdout, NULL, _IONBF, 0);
+    //setvbuf(stdout, NULL, _IOFBF, BUFSIZ);
 }
 
-int terminate(struct termios *termios) {
+void terminate() {
     // return to cooked mode
     #ifndef DEBUG
         printf("\033[2J\033[1;1H");
     #endif
-    tcsetattr(0, TCSANOW, termios);
-
-    return 0;
+    setvbuf(stdout, NULL, _IOLBF, BUFSIZ);
+    tcsetattr(0, TCSANOW, &cooked_mode);
 }
 
 int main() {
+    atexit(terminate);
     Game g;
     Ball b;
-    struct termios cooked_mode;
     init(&g, &b, &cooked_mode);
     draw(&g, &b);
-    terminate(&cooked_mode);
     return 0;
 }
