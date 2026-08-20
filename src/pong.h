@@ -11,12 +11,14 @@
 // screen size for the game is 1:1
 #define SCREEN_SIZE 14
 #define SCREEN_BASE 1
-//collision macros
-#define NO_COLLISION 0
-#define UPPER_HIT 1
-#define LOWER_HIT 2
-#define UPPER_MISS 3
-#define LOWER_MISS 4
+
+typedef enum {
+    NO_COLLISION,
+    UPPER_HIT,
+    LOWER_HIT,
+    UPPER_MISS,
+    LOWER_MISS
+} Collision;
 
 typedef struct {
     int x;
@@ -35,6 +37,6 @@ void game_init(Game *g);
 
 void draw(Game *g, Ball *b);
 
-short int has_ball_collided_paddle(Game *g, Ball *b);
+Collision has_ball_collided_paddle(Game *g, Ball *b);
 bool has_ball_collided_wall(Ball *b);
 void move_ball(Ball *b);

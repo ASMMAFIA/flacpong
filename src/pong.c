@@ -68,7 +68,7 @@ void draw(Game *g, Ball *b) {
     */
 }
 
-short int has_ball_collided_paddle(Game *g, Ball *b) {
+Collision has_ball_collided_paddle(Game *g, Ball *b) {
     if (b->y==SCREEN_BASE && (b->x >= g->lower_paddle_x && b->x <= (g->lower_paddle_x+2)))
         return UPPER_HIT;
     else if (b->y == SCREEN_BASE && (b->x >= g->upper_paddle_x && b->x <= (g->upper_paddle_x+2)))
