@@ -1,4 +1,5 @@
 #include <sys/ioctl.h>
+#include <stdbool.h>
 
 #define PI 3.14159265358979323846
 
@@ -11,6 +12,7 @@
 #define SCREEN_SIZE 14
 #define SCREEN_BASE 1
 //collision macros
+#define NO_COLLISION 0
 #define UPPER_HIT 1
 #define LOWER_HIT 2
 #define UPPER_MISS 3
@@ -33,5 +35,6 @@ void game_init(Game *g);
 
 void draw(Game *g, Ball *b);
 
-short int has_collided(Game *g, Ball *b);
+short int has_ball_collided_paddle(Game *g, Ball *b);
+bool has_ball_collided_wall(Ball *b);
 void move_ball(Ball *b);

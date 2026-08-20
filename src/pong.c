@@ -77,7 +77,11 @@ short int has_ball_collided_paddle(Game *g, Ball *b) {
         return UPPER_MISS; 
     else if (b->y==SCREEN_BASE)
         return LOWER_MISS;
-    return false;
+    return NO_COLLISION;
+}
+
+bool has_ball_collided_wall(Ball *b) {
+    return (bool)((b->x == SCREEN_SIZE) || (b->x == SCREEN_BASE));
 }
 
 void move_ball(Ball *b) {
