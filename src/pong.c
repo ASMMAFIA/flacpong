@@ -92,12 +92,14 @@ void handle_collision(Game *g, Ball *b) {
     } else if (c==LOWER_MISS) {
         g->upper_paddle_score++;
         sleep(1);
+        tcflush(STDIN_FILENO, TCIFLUSH);
         ball_position_center(b);
         //fprintf(stderr, "(%d, %d) is ball and %d is Lower paddle\n", b->x, b->y, g->lower_paddle_x);
     }
     else if (c==UPPER_MISS) {
         g->lower_paddle_score++;
         sleep(1);
+        tcflush(STDIN_FILENO, TCIFLUSH);
         ball_position_center(b);
     }
 

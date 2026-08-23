@@ -10,7 +10,9 @@
 #include <time.h>
 
 // #define BALL_SPEED 2
-#define FPS 3L
+#define FPS 14
+#define BALL_FPS 2
+#define BALL_MOVE_PER_GAME_FRAMES FPS/BALL_FPS 
 #define FRAME_INTERVAL_NANOS 1000000000L / FPS
 
 struct termios cooked_mode;
@@ -49,21 +51,32 @@ Move get_user_move() {
 
     if (read(STDIN_FILENO, &c, 1) <= 0)
         return NO_MOVE;
-    if (c == EOF) return NO_MOVE;
 
     switch ((char)c) {
         case 'q':
             exit(0);
             break;
-        case '\033':
-            scanf("[%c", (char *)&c);
-            switch (c) {
+        case '\033': {
+            char c_arr[2];
+
+            if (read(STDIN_FILENO, &c_arr[0], 1) <= 0)
+                return NO_MOVE;
+
+            if (c_arr[0] != '[')
+                return NO_MOVE;
+
+            if (read(STDIN_FILENO, &c_arr[1], 1) <= 0)
+                return NO_MOVE;
+
+
+            switch (c_arr[1]) {
                 case 'C':
                     return LOWER_PADDLE_MOVE_RIGHT;
                 case 'D':
                     return LOWER_PADDLE_MOVE_LEFT;
             }
             break;
+        }
         case 'a':
             return UPPER_PADDLE_MOVE_LEFT;
         case 'd':
@@ -82,11 +95,13 @@ void loop(Game *g, Ball *b) {
         Move m = get_user_move();
         nanosleep(&ts, NULL);
         move_paddle(g, m);
-        move_ball(b);
+        if (!(frame_counter % BALL_MOVE_PER_GAME_FRAMES))
+            move_ball(b);
         handle_collision(g, b);
         //fprintf(stderr, "SB: %d, BALL=(%d, %d)\n", SCREEN_BASE, b->x, b->y);
     }
 }
+
 int main() {
     atexit(terminate);
     Game g;
